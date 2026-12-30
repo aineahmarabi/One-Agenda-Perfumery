@@ -11,9 +11,9 @@ import { audiences, categories, collections, concentrations, type Product } from
 
 export function ProductForm({ product }: { product?: Product }) {
   const { state, pending, onSubmit } = useSubmit(upsertProduct);
-  const nextId = useRef(product?.sizes.length ?? 1);
+  const nextId = useRef(product?.sizes.length || 1);
   const [sizes, setSizes] = useState(
-    product?.sizes.map((s, id) => ({ ...s, id })) ?? [{ id: 0, label: "", price: 0, inStock: true }],
+    product?.sizes.length ? product.sizes.map((s, id) => ({ ...s, id })) : [{ id: 0, label: "", price: 0, inStock: true }],
   );
 
   return (

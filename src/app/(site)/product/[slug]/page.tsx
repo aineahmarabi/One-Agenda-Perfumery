@@ -4,7 +4,7 @@ import { notFound } from "next/navigation";
 import { AddToBag } from "@/components/ui/AddToBag";
 import { Reveal } from "@/components/ui/Reveal";
 import { Silhouette, Skeleton } from "@/components/ui/Skeleton";
-import { previewCategory, shopHref } from "@/lib/products";
+import { NO_PRICE, previewCategory, shopHref } from "@/lib/products";
 import { getProduct } from "@/lib/server/db";
 
 type Props = { params: Promise<{ slug: string }> };
@@ -33,7 +33,7 @@ export default async function ProductPage({ params }: Props) {
         <div className="mt-8 grid items-start gap-12 md:grid-cols-2">
           <Reveal>
             {product?.image ? (
-              <Image src={product.image} alt={`${product.brand} ${product.name}`} width={800} height={1000} priority unoptimized className="aspect-[4/5] rounded-xl object-cover" />
+              <Image src={product.image} alt={`${product.brand} ${product.name}`} width={800} height={1000} priority unoptimized className="aspect-[4/5] w-full rounded-xl bg-muted object-contain p-8" />
             ) : (
               <Silhouette category={category} className="mx-auto max-w-md" />
             )}
@@ -44,7 +44,7 @@ export default async function ProductPage({ params }: Props) {
                 <p className="text-xs uppercase tracking-[0.3em]">{product.brand}</p>
                 <h1 className="mt-4 text-5xl font-light">{product.name}</h1>
                 <p className="mt-6 max-w-md leading-relaxed text-muted-foreground">{product.description}</p>
-                <AddToBag product={product} />
+                {product.sizes.length ? <AddToBag product={product} /> : <p className="mt-8 text-2xl">{NO_PRICE}</p>}
               </>
             ) : (
               <>

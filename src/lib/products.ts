@@ -38,6 +38,7 @@ export interface Product {
   occasions?: string[];
 }
 
+export const NO_PRICE = "Price to be announced";
 export const concentrations = ["Eau de Parfum", "Eau de Toilette", "Parfum", "Eau de Cologne"] as const;
 export const toSlug = (category: Category) => category.toLowerCase().replace(" ", "-");
 export const previewCategory = (slug: string) => categories.find((c) => slug === `preview-${toSlug(c)}`);

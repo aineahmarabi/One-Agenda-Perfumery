@@ -25,8 +25,8 @@ export default async function Products() {
                 <Link href={`/admin/products/${p.slug}`} className="flex flex-wrap items-center justify-between gap-4 p-4 hover:bg-muted">
                   <span><span className="block text-lg">{p.brand} {p.name}</span><span className="text-sm text-muted-foreground">{p.category} · {p.audience}</span></span>
                   <span className="text-right text-sm">
-                    From {formatPrice(Math.min(...p.sizes.map((s) => s.price)))}
-                    <span className="block text-muted-foreground">{p.sizes.some((s) => s.inStock) ? "In stock" : "Out of stock"}</span>
+                    {p.sizes.length ? `From ${formatPrice(Math.min(...p.sizes.map((s) => s.price)))}` : "No price yet"}
+                    <span className="block text-muted-foreground">{!p.sizes.length ? "Not for sale yet" : p.sizes.some((s) => s.inStock) ? "In stock" : "Out of stock"}</span>
                   </span>
                 </Link>
               </li>

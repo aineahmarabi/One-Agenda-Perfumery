@@ -13,7 +13,7 @@ export function PageNav({ home = "/", label = "Home" }: { home?: string; label?:
   if (pathname === home) return null;
 
   return (
-    <motion.div initial={{ x: -16 }} animate={{ x: 0 }} className="mx-auto flex max-w-7xl gap-2 px-4 pt-4 sm:px-6 lg:px-8">
+    <motion.div initial={{ x: -16 }} animate={{ x: 0 }} className="relative z-10 mx-auto flex max-w-7xl gap-2 px-4 pt-4 sm:px-6 lg:px-8">
       {/* Someone who landed here directly has nothing to go back to, so go home instead. */}
       <button type="button" onClick={() => (window.history.length > 1 ? router.back() : router.push(home))} className={button}>
         <ArrowLeft className="h-4 w-4" />Go back
