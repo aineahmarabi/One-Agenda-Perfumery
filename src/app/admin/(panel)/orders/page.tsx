@@ -3,7 +3,7 @@ import { Reveal } from "@/components/ui/Reveal";
 import { updateOrder } from "@/lib/admin-actions";
 import { requireAdmin } from "@/lib/server/auth";
 import { listOrders, ORDER_STATUSES } from "@/lib/server/db";
-import { formatPrice } from "@/lib/utils";
+import { priceText, totalText } from "@/lib/utils";
 
 export default async function Orders() {
   await requireAdmin();
@@ -35,9 +35,9 @@ export default async function Orders() {
               </div>
               <ul className="mt-4 space-y-1 border-t pt-4 text-sm">
                 {o.lines.map((l) => (
-                  <li key={`${l.name}-${l.size}`} className="flex justify-between gap-4"><span>{l.quantity} × {l.name} ({l.size})</span><span>{formatPrice(l.price * l.quantity)}</span></li>
+                  <li key={`${l.name}-${l.size}`} className="flex justify-between gap-4"><span>{l.quantity} × {l.name}{l.size && ` (${l.size})`}</span><span>{priceText(l.price * l.quantity)}</span></li>
                 ))}
-                <li className="flex justify-between gap-4 pt-2 text-base"><span>Total</span><span>{formatPrice(o.total)}</span></li>
+                <li className="flex justify-between gap-4 pt-2 text-base"><span>Total</span><span>{totalText(o.lines.map((l) => l.price * l.quantity))}</span></li>
               </ul>
             </Reveal>
           </li>

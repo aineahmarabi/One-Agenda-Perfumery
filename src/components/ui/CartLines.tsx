@@ -5,7 +5,7 @@ import Link from "next/link";
 import { Minus, Plus, Trash2 } from "lucide-react";
 import { Silhouette } from "./Skeleton";
 import { useCart } from "@/lib/cart";
-import { formatPrice } from "@/lib/utils";
+import { priceText } from "@/lib/utils";
 
 export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
   const { lines, setQuantity } = useCart();
@@ -14,14 +14,14 @@ export function CartLines({ onNavigate }: { onNavigate?: () => void }) {
       {lines.map(({ key, quantity, product, size }) => (
         <li key={key} className="flex gap-4 py-6">
           {product.image ? (
-            <Image src={product.image} alt="" width={96} height={120} unoptimized className="h-28 w-24 shrink-0 rounded-xl object-cover" />
+            <Image src={product.image} alt="" width={96} height={120} unoptimized={!product.image.startsWith("https://")} className="h-28 w-24 shrink-0 rounded-xl object-contain" />
           ) : (
             <Silhouette category={product.category} className="h-28 w-24 shrink-0 overflow-hidden" />
           )}
           <div className="min-w-0 flex-1">
-            <p className="text-xs uppercase tracking-widest text-muted-foreground">{product.brand} · {size.label}</p>
+            <p className="text-xs uppercase tracking-widest text-muted-foreground">by {product.brand}{size.label && ` · ${size.label}`}</p>
             <Link href={`/product/${product.slug}`} onClick={onNavigate} className="text-lg">{product.name}</Link>
-            <p className="mt-1 text-sm">{formatPrice(size.price * quantity)}</p>
+            <p className="mt-1 text-sm">{priceText(size.price * quantity)}</p>
             <div className="mt-3 flex items-center gap-4">
               <button onClick={() => setQuantity(key, quantity - 1)} aria-label={`Decrease ${product.name}`}><Minus className="h-4 w-4" /></button>
               <span>{quantity}</span>

@@ -1,6 +1,7 @@
 export const audiences = ["Men", "Women", "Unisex"] as const;
 export const categories = ["Perfumes", "Colognes", "Facials", "Body Wash"] as const;
 export const collections = [
+  "Bestsellers",
   "Classic & Legendary",
   "Contemporary",
   "Arabian & Oud",
@@ -39,6 +40,9 @@ export interface Product {
 }
 
 export const NO_PRICE = "Price to be announced";
+/** Products without a price can still be ordered; the shop confirms the price with the customer. */
+export const sizesOf = (product: Product): Size[] =>
+  product.sizes.length ? product.sizes : [{ label: "", price: 0, inStock: true }];
 export const concentrations = ["Eau de Parfum", "Eau de Toilette", "Parfum", "Eau de Cologne"] as const;
 export const toSlug = (category: Category) => category.toLowerCase().replace(" ", "-");
 export const previewCategory = (slug: string) => categories.find((c) => slug === `preview-${toSlug(c)}`);

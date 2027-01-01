@@ -6,13 +6,13 @@ import { X } from "lucide-react";
 import { primary } from "@/components/forms/styles";
 import { CartLines } from "@/components/ui/CartLines";
 import { useCart } from "@/lib/cart";
-import { formatPrice } from "@/lib/utils";
+import { totalText } from "@/lib/utils";
 import { useDrawer } from "./useDrawer";
 
 const ease = [0.16, 1, 0.3, 1] as const;
 
 export function CartDrawer() {
-  const { lines, count, total, open, closeCart } = useCart();
+  const { lines, count, open, closeCart } = useCart();
   const closeButton = useDrawer(open, closeCart);
 
   return (
@@ -35,7 +35,7 @@ export function CartDrawer() {
               <>
                 <div className="flex-1 overflow-y-auto px-6"><CartLines onNavigate={closeCart} /></div>
                 <div className="space-y-4 border-t p-6">
-                  <p className="flex justify-between text-xl"><span>Total</span><span>{formatPrice(total)}</span></p>
+                  <p className="flex justify-between text-xl"><span>Total</span><span>{totalText(lines.map((l) => l.size.price * l.quantity))}</span></p>
                   <Link href="/checkout" onClick={closeCart} className={`${primary} block text-center`}>Proceed to checkout</Link>
                   <Link href="/cart" onClick={closeCart} className="block text-center text-sm underline">View full cart</Link>
                 </div>

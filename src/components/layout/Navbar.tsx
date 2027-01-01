@@ -4,10 +4,11 @@ import Link from "next/link";
 import { useCallback, useEffect, useState } from "react";
 import { usePathname } from "next/navigation";
 import { LayoutGroup, motion } from "framer-motion";
-import { Menu, ShoppingBag } from "lucide-react";
+import { Menu } from "lucide-react";
 import { useCart } from "@/lib/cart";
 import { shopLinks } from "@/lib/nav";
 import { cn } from "@/lib/utils";
+import { CartButton } from "./CartButton";
 import { CartDrawer } from "./CartDrawer";
 import { SearchBar } from "./SearchBar";
 import { Sidebar } from "./Sidebar";
@@ -16,7 +17,7 @@ export function Navbar() {
   const [open, setOpen] = useState(false);
   const [searching, setSearching] = useState(false);
   const close = useCallback(() => setOpen(false), []);
-  const { count, openCart, closeCart } = useCart();
+  const { closeCart } = useCart();
   const pathname = usePathname();
   useEffect(() => {
     setOpen(false);
@@ -43,10 +44,9 @@ export function Navbar() {
                 </motion.div>
               ))}
               <SearchBar open={searching} onOpenChange={setSearching} />
-              <motion.button layout="position" onClick={openCart} aria-label={`Cart, ${count} items`} className="relative">
-                <ShoppingBag className="h-5 w-5" />
-                {count > 0 && <span className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-xs text-background">{count}</span>}
-              </motion.button>
+              <motion.div layout="position" className="flex">
+                <CartButton />
+              </motion.div>
             </div>
           </div>
         </LayoutGroup>

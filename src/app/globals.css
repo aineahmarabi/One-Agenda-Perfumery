@@ -4,10 +4,13 @@
 
 :root {
   --background: 0 0% 100%;
-  --foreground: 41 72% 27%;
-  --muted: 43 55% 94%;
-  --muted-foreground: 39 22% 38%;
-  --border: 43 45% 83%;
+  --foreground: 0 0% 9%;
+  --muted: 0 0% 96%;
+  --muted-foreground: 0 0% 40%;
+  --border: 0 0% 88%;
+  /* The one colour on the site. Only for things that can be clicked. */
+  --primary: 41 72% 27%;
+  --primary-foreground: 0 0% 100%;
   --gold: 42 78% 40%;
   --gold-deep: 40 80% 30%;
   --gold-light: 44 85% 76%;
@@ -17,15 +20,16 @@
   * { @apply border-border; }
   body { @apply bg-background font-sans text-foreground antialiased; }
   h1, h2, h3 { @apply tracking-tight leading-tight; }
-  :focus-visible { @apply outline outline-2 outline-offset-2 outline-foreground; }
+  :focus-visible { @apply outline outline-2 outline-offset-2 outline-primary; }
   ::selection { @apply bg-foreground text-background; }
+  a.underline, button.underline { @apply text-primary; }
 }
 
-/* Gold scrollbar */
+/* Grey scrollbar */
 ::-webkit-scrollbar { width: 0.75rem; height: 0.5rem; }
 ::-webkit-scrollbar-track { background: hsl(var(--muted)); }
 ::-webkit-scrollbar-thumb {
-  background: hsl(var(--foreground));
+  background: hsl(var(--muted-foreground) / 0.5);
   border: 0.1875rem solid hsl(var(--muted));
   border-radius: 9999px;
 }
@@ -33,5 +37,5 @@
 
 /* Firefox has no ::-webkit-scrollbar */
 @supports not selector(::-webkit-scrollbar) {
-  * { scrollbar-width: thin; scrollbar-color: hsl(var(--foreground)) hsl(var(--muted)); }
+  * { scrollbar-width: thin; scrollbar-color: hsl(var(--muted-foreground)) hsl(var(--muted)); }
 }

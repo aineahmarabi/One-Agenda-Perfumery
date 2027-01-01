@@ -5,7 +5,7 @@ import { infoLinks, legalLinks, shopLinks } from "@/lib/nav";
 
 export function Footer() {
   return (
-    <footer className="border-t px-4 pb-12 pt-16 sm:px-6 lg:px-8">
+    <footer className="border-t px-4 pb-12 pt-16 sm:px-6 lg:px-8 max-md:[body:has([data-buybar])_&]:pb-36">
       <Reveal className="mx-auto grid max-w-7xl gap-8 sm:grid-cols-3">
         <div>
           <p className="uppercase tracking-[0.3em]">One Agenda Global Market</p>

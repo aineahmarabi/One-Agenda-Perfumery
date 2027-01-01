@@ -67,7 +67,7 @@ export function ShopBrowser() {
       <div className="relative isolate -mt-14 overflow-hidden pt-14">
         <motion.div initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ duration: 0.8 }} className="absolute inset-0 -z-10" aria-hidden="true">
           <div className="absolute inset-0 lg:left-auto lg:aspect-[3/4] lg:[mask-image:linear-gradient(to_right,transparent,black_30%)]">
-            <Image src={image} alt="" fill priority sizes="(min-width: 1024px) 32rem, 100vw" className="object-cover object-top" />
+            <Image src={image} alt="" fill preload quality={90} sizes="(min-width: 1024px) 32rem, 100vw" className="object-cover object-top" />
           </div>
           <span className="absolute inset-0 bg-background/65 lg:hidden" />
           <span className="absolute inset-x-0 bottom-0 h-24 bg-gradient-to-t from-background to-transparent" />
@@ -99,7 +99,7 @@ export function ShopBrowser() {
                     const active = (params.get(key) ?? "") === o;
                     return (
                       <motion.button key={o} whileTap={{ scale: 0.95 }} onClick={() => update(key, o)} aria-pressed={active}
-                        className={cn("whitespace-nowrap rounded-xl border px-4 py-1.5 text-sm transition-colors", active ? "border-foreground bg-foreground text-background" : "hover:border-foreground")}>
+                        className={cn("whitespace-nowrap rounded-xl border px-4 py-1.5 text-sm transition-colors", active ? "border-primary bg-primary text-primary-foreground" : "hover:border-foreground")}>
                         {o || "All"}
                       </motion.button>
                     );

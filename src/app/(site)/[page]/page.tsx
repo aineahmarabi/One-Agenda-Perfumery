@@ -59,7 +59,7 @@ export default async function ContentPage({ params }: Props) {
         )}
         {page.cta && (
           <Reveal>
-            <Link href={page.cta.href} className="mt-12 inline-block rounded-xl bg-foreground px-8 py-3 text-background hover:opacity-80">{page.cta.label}</Link>
+            <Link href={page.cta.href} className="mt-12 inline-block rounded-xl bg-primary px-8 py-3 text-primary-foreground hover:opacity-80">{page.cta.label}</Link>
           </Reveal>
         )}
       </div>

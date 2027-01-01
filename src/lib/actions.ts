@@ -2,6 +2,7 @@
 
 import { addMessage, addOrder, getProduct, HAS_STORAGE } from "./server/db";
 import { allow } from "./server/limit";
+import { sizesOf } from "./products";
 import { TERMS_VERSION } from "./site";
 
 export type FormState = {
@@ -43,18 +44,19 @@ export async function placeOrder(cart: Record<string, number>, _: FormState, dat
   for (const [key, quantity] of Object.entries(cart).slice(0, 50)) {
     const [slug, label] = key.split("|");
     const product = getProduct(slug);
-    const size = product?.sizes.find((s) => s.label === label);
+    const size = product && sizesOf(product).find((s) => s.label === label);
     if (!product || !size?.inStock || !Number.isInteger(quantity) || quantity < 1 || quantity > 20)
       return { error: "Something in your cart is no longer available. Please review your cart." };
     lines.push({ name: `${product.brand} ${product.name}`, size: label, quantity, price: size.price });
   }
   if (!lines.length) return { error: "Your cart is empty." };
+  if (!HAS_STORAGE) return { error: "Online orders are not open yet. Please check back soon." };
   if (!allow("order", 30)) return { error: "Too many orders just now. Please try again in a few minutes." };
 
   const total = lines.reduce((n, l) => n + l.price * l.quantity, 0);
   const id = addOrder({ ...details, lines, total, termsAccepted: `version ${TERMS_VERSION} at ${new Date().toISOString()}` });
   return {
-    done: `Order #${id} received. Our team will contact you to arrange payment and confirm delivery charges.`,
+    done: `Order #${id} received. Our team will contact you to confirm prices, delivery charges and payment.`,
     order: { lines, total, details: [details.name, details.phone, details.email, details.location, details.instructions, details.payment].filter(Boolean) },
   };
 }

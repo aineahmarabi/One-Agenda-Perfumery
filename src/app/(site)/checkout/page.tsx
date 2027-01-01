@@ -7,7 +7,7 @@ import { useSubmit } from "@/components/forms/useSubmit";
 import { Reveal } from "@/components/ui/Reveal";
 import { placeOrder } from "@/lib/actions";
 import { useCart } from "@/lib/cart";
-import { formatPrice } from "@/lib/utils";
+import { priceText, totalText } from "@/lib/utils";
 
 const details = [
   { name: "name", label: "Full name", type: "text", auto: "name" },
@@ -18,7 +18,7 @@ const details = [
 const payments = ["Mobile money", "Debit and credit cards", "Approved digital payment options", "Other payment arrangements"];
 
 export default function CheckoutPage() {
-  const { lines, items, total, ready, clear } = useCart();
+  const { lines, items, ready, clear } = useCart();
   const cart = Object.fromEntries(lines.map((l) => [l.key, items[l.key]]));
   const { state, pending, onSubmit } = useSubmit(placeOrder.bind(null, cart));
   useEffect(() => {
@@ -35,10 +35,10 @@ export default function CheckoutPage() {
             <div className="mt-8 rounded-2xl border p-6 text-left text-sm">
               <ul className="space-y-2">
                 {state.order.lines.map((l) => (
-                  <li key={`${l.name}-${l.size}`} className="flex justify-between gap-4"><span>{l.quantity} × {l.name} ({l.size})</span><span>{formatPrice(l.price * l.quantity)}</span></li>
+                  <li key={`${l.name}-${l.size}`} className="flex justify-between gap-4"><span>{l.quantity} × {l.name}{l.size && ` (${l.size})`}</span><span>{priceText(l.price * l.quantity)}</span></li>
                 ))}
               </ul>
-              <p className="mt-4 flex justify-between border-t pt-4 text-base"><span>Total before delivery</span><span>{formatPrice(state.order.total)}</span></p>
+              <p className="mt-4 flex justify-between border-t pt-4 text-base"><span>Total before delivery</span><span>{totalText(state.order.lines.map((l) => l.price * l.quantity))}</span></p>
               {state.order.details.map((d) => <p key={d} className="mt-1 text-muted-foreground">{d}</p>)}
               <p className="mt-4">Keep a copy of this order with our <Link href="/terms" target="_blank" className="underline">Terms of Service</Link>.</p>
               <button type="button" onClick={() => window.print()} className="mt-4 underline">Print or save this order</button>
@@ -78,8 +78,8 @@ export default function CheckoutPage() {
           <fieldset className="space-y-2">
             <legend className="mb-4 text-2xl">2. Payment method</legend>
             {payments.map((p) => (
-              <label key={p} className="flex cursor-pointer items-center gap-4 rounded-xl border p-4 has-[:checked]:border-foreground">
-                <input type="radio" name="payment" value={p} required className="accent-foreground" />{p}
+              <label key={p} className="flex cursor-pointer items-center gap-4 rounded-xl border p-4 has-[:checked]:border-primary">
+                <input type="radio" name="payment" value={p} required className="accent-primary" />{p}
               </label>
             ))}
           </fieldset>
@@ -88,14 +88,14 @@ export default function CheckoutPage() {
           <h2 className="text-2xl">3. Order summary</h2>
           <ul className="mt-4 space-y-2">
             {lines.map(({ key, quantity, product, size }) => (
-              <li key={key} className="flex justify-between gap-4"><span>{quantity} × {product.name} ({size.label})</span><span>{formatPrice(size.price * quantity)}</span></li>
+              <li key={key} className="flex justify-between gap-4"><span>{quantity} × {product.name}{size.label && ` (${size.label})`}</span><span>{priceText(size.price * quantity)}</span></li>
             ))}
           </ul>
-          <p className="mt-4 flex justify-between border-t pt-4 text-xl"><span>Total</span><span>{formatPrice(total)}</span></p>
-          <p className="mt-2 text-sm text-muted-foreground">Nothing is charged now. We will contact you to arrange payment and confirm delivery charges.</p>
+          <p className="mt-4 flex justify-between border-t pt-4 text-xl"><span>Total</span><span>{totalText(lines.map((l) => l.size.price * l.quantity))}</span></p>
+          <p className="mt-2 text-sm text-muted-foreground">Nothing is charged now. We will contact you to confirm prices, delivery charges and payment.</p>
           {state.error && <p role="alert" className="mt-4 text-sm font-medium">{state.error}</p>}
           <label className="mt-6 flex items-start gap-3 text-sm">
-            <input type="checkbox" name="accept" value="yes" required className="mt-1 h-4 w-4 accent-foreground" />
+            <input type="checkbox" name="accept" value="yes" required className="mt-1 h-4 w-4 accent-primary" />
             <span>I am 18 or over, and I have read and accept the <Link href="/terms" target="_blank" className="underline">Terms of Service</Link> and <Link href="/privacy" target="_blank" className="underline">Privacy Policy</Link>.</span>
           </label>
           <Link href="/cart" className="mt-4 inline-block text-sm underline">Go back and change my order</Link>

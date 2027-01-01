@@ -7,18 +7,6 @@ const paragraphs = [
   "Whether you are searching for an everyday signature scent, an unforgettable evening fragrance, a thoughtful gift or something truly distinctive, we invite you to explore a world of captivating possibilities.",
 ];
 
-export function Masthead() {
-  return (
-    <section className="px-4 py-12 text-center sm:px-6 lg:px-8">
-      <Reveal className="mx-auto max-w-5xl">
-        <p className="text-xs uppercase tracking-[0.3em]">One Agenda Global Market · Fragrances &amp; Personal Luxury</p>
-        <h1 className="mt-6 text-4xl font-extralight tracking-tighter sm:text-6xl">Discover Your Signature. Define Your Presence.</h1>
-        <p className="mt-6 text-sm uppercase tracking-widest text-muted-foreground">Timeless Elegance. Contemporary Expression. Unforgettable Impressions.</p>
-      </Reveal>
-    </section>
-  );
-}
-
 export function Welcome() {
   return (
     <section className="px-4 py-16 sm:px-6 lg:px-8 lg:py-24">

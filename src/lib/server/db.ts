@@ -1,7 +1,7 @@
 import { mkdirSync } from "node:fs";
 import path from "node:path";
 import { DatabaseSync } from "node:sqlite";
-import { catalog } from "@/lib/catalog";
+import { additions, catalog, topAdditions } from "@/lib/catalog";
 import type { Product } from "@/lib/products";
 
 export const DATA_DIR = path.join(process.cwd(), "data");
@@ -39,13 +39,35 @@ const store = globalThis as unknown as { shopDb?: DatabaseSync };
 /** Vercel keeps no files, so the hosted site is front end only until a database is added. */
 export const HAS_STORAGE = !process.env.VERCEL;
 
-/** Adds the client's product list once, so anything deleted later stays deleted. */
+/** Adds each batch of the client's products once, so anything deleted later stays deleted. */
 function seed(shop: DatabaseSync) {
-  if ((shop.prepare("PRAGMA user_version").get() as { user_version: number }).user_version) return;
+  const { user_version: version } = shop.prepare("PRAGMA user_version").get() as { user_version: number };
+  if (version >= 5) return;
   const insert = shop.prepare("INSERT OR IGNORE INTO products (slug, data) VALUES (?, ?)");
+  const batch = version === 0 ? catalog : version === 1 ? [...topAdditions, ...additions] : topAdditions;
   // Listing shows newest first, so insert in reverse to keep the client's order.
-  for (const p of [...catalog].reverse()) insert.run(p.slug, JSON.stringify(p));
-  shop.exec("PRAGMA user_version = 1");
+  if (version < 4) for (const p of [...batch].reverse()) insert.run(p.slug, JSON.stringify(p));
+  // Fills in descriptions and notes on products that have none, without touching anything typed in the admin.
+  const read = shop.prepare("SELECT data FROM products WHERE slug = ?");
+  const write = shop.prepare("UPDATE products SET data = ? WHERE slug = ?");
+  for (const p of catalog) {
+    const row = read.get(p.slug) as { data: string } | undefined;
+    if (!row) continue;
+    const saved = JSON.parse(row.data) as Product;
+    const filled = {
+      ...saved,
+      // Photos that shipped with the site now live in Convex. Uploads made in the admin are left alone.
+      image: !saved.image || saved.image.startsWith("/images/products/") ? p.image : saved.image,
+      description: saved.description || p.description,
+      family: saved.family || p.family,
+      notes: Object.values(saved.notes ?? {}).some(Boolean) ? saved.notes : p.notes,
+      occasions: saved.occasions?.length ? saved.occasions : p.occasions,
+      concentration: saved.concentration || p.concentration,
+      collections: [...new Set([...p.collections, ...saved.collections])],
+    };
+    write.run(JSON.stringify(filled), p.slug);
+  }
+  shop.exec("PRAGMA user_version = 5");
 }
 
 /** Opened on first use, so building the site never touches the database. */

@@ -22,7 +22,7 @@ export function AdminNav() {
       {links.map(({ href, label, icon: Icon }) => {
         const active = href === "/admin" ? pathname === href : pathname.startsWith(href);
         return (
-          <Link key={href} href={href} aria-current={active ? "page" : undefined} className={cn(item, active ? "bg-foreground text-background" : "hover:bg-muted")}>
+          <Link key={href} href={href} aria-current={active ? "page" : undefined} className={cn(item, active ? "bg-primary text-primary-foreground" : "hover:bg-muted")}>
             <Icon className="h-4 w-4" />{label}
           </Link>
         );
