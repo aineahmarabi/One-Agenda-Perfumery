@@ -99,7 +99,7 @@ export function ShopBrowser() {
                     const active = (params.get(key) ?? "") === o;
                     return (
                       <motion.button key={o} whileTap={{ scale: 0.95 }} onClick={() => update(key, o)} aria-pressed={active}
-                        className={cn("whitespace-nowrap rounded-xl border px-4 py-1.5 text-sm transition-colors", active ? "border-primary bg-primary text-primary-foreground" : "hover:border-foreground")}>
+                        className={cn("whitespace-nowrap rounded-xl border px-4 py-1.5 text-sm transition-colors", active ? "border-foreground bg-foreground text-background" : "hover:border-foreground")}>
                         {o || "All"}
                       </motion.button>
                     );

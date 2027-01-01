@@ -26,7 +26,7 @@ export function ScrollToTop() {
           whileHover={{ scale: 1.08 }}
           whileTap={{ scale: 0.95 }}
           // Sits high enough to clear the footer credit at the very bottom of the page.
-          className="fixed bottom-28 right-4 z-40 text-primary drop-shadow-lg sm:right-6 max-md:[body:has([data-buybar])_&]:bottom-32"
+          className="fixed bottom-28 right-4 z-40 text-foreground drop-shadow-lg sm:right-6 max-md:[body:has([data-buybar])_&]:bottom-32"
         >
           <svg viewBox="0 0 44 60" className="h-16 w-12" aria-hidden="true">
             <defs>

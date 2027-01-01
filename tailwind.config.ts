@@ -11,7 +11,6 @@ export default {
         foreground: c("foreground"),
         muted: { DEFAULT: c("muted"), foreground: c("muted-foreground") },
         border: c("border"),
-        primary: { DEFAULT: c("primary"), foreground: c("primary-foreground") },
         gold: { DEFAULT: c("gold"), deep: c("gold-deep"), light: c("gold-light") },
       },
       fontFamily: { sans: ["var(--font-jost)", "sans-serif"] },

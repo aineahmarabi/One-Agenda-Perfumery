@@ -16,7 +16,7 @@ export function CategoryIndex() {
       <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
         <Reveal className="flex items-center gap-6">
           <h2 className="text-3xl font-light tracking-tighter sm:text-5xl">The index</h2>
-          <span className="h-px flex-1 bg-gradient-to-r from-border to-transparent" aria-hidden="true" />
+          <span className="h-px flex-1 bg-gradient-to-r from-gold to-transparent" aria-hidden="true" />
         </Reveal>
 
         <Reveal className="mt-12">

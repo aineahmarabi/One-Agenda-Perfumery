@@ -25,7 +25,7 @@ export default function CartPage() {
             <div className="mt-6 flex justify-between border-t pt-6 text-xl"><span>Total</span><span>{totalText(lines.map((l) => l.size.price * l.quantity))}</span></div>
             <div className="mt-8 flex flex-wrap gap-4">
               <Link href="/checkout" className={primary}>Proceed to checkout</Link>
-              <Link href="/shop" className="rounded-xl border border-primary px-8 py-3 text-primary hover:bg-muted">Continue shopping</Link>
+              <Link href="/shop" className="rounded-xl border px-8 py-3 hover:border-foreground">Continue shopping</Link>
             </div>
           </>
         )}

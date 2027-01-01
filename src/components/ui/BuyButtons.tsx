@@ -9,7 +9,7 @@ import { itemKey, useCart } from "@/lib/cart";
 import { sizesOf, type Product, type Size } from "@/lib/products";
 import { cn } from "@/lib/utils";
 
-const button = "inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl border border-primary text-sm transition-colors disabled:opacity-40";
+const button = "inline-flex items-center justify-center gap-2 overflow-hidden whitespace-nowrap rounded-xl border border-foreground text-sm transition-colors disabled:opacity-40";
 
 /** "Add to cart" and "Buy now" for one size. Cards pass `compact`. */
 export function BuyButtons({ product, size, compact }: { product: Product; size?: Size; compact?: boolean }) {
@@ -43,16 +43,16 @@ export function BuyButtons({ product, size, compact }: { product: Product; size?
           add(product, chosen, (e.currentTarget.closest("[data-product]") ?? document.querySelector("[data-product]"))?.querySelector("img")?.getBoundingClientRect());
           setJustAdded(Date.now());
         }}
-        aria-label={`Add ${product.name} to cart`} className={cn(box, "flex-1", justAdded ? "bg-muted font-medium text-primary" : "text-primary hover:bg-muted")}>
+        aria-label={`Add ${product.name} to cart`} className={cn(box, "flex-1", justAdded ? "bg-muted font-medium" : "hover:bg-muted")}>
         <AnimatePresence mode="wait" initial={false}>
           <motion.span key={state} initial={{ y: 16, opacity: 0 }} animate={{ y: 0, opacity: 1 }} exit={{ y: -16, opacity: 0 }} transition={{ duration: 0.18 }} className="flex items-center gap-2">
             {state === "added" ? <><Check className="h-4 w-4" />Added</> : <><ShoppingBag className="h-4 w-4" />{state === "out" ? "Out of stock" : "Add to cart"}</>}
-            {state === "add" && inCart > 0 && <span className="rounded-full bg-primary px-1.5 text-xs text-background">{inCart}</span>}
+            {state === "add" && inCart > 0 && <span className="rounded-full bg-foreground px-1.5 text-xs text-background">{inCart}</span>}
           </motion.span>
         </AnimatePresence>
       </motion.button>
       <motion.button type="button" whileTap={{ scale: 0.92 }} disabled={disabled} onClick={() => { if (!inCart) setQuantity(key, 1); router.push("/checkout"); }}
-        aria-label={`Buy ${product.name} now`} className={cn(box, "flex-1 bg-primary text-primary-foreground hover:opacity-90")}>
+        aria-label={`Buy ${product.name} now`} className={cn(box, "flex-1 bg-foreground text-background hover:opacity-90")}>
         Buy now
       </motion.button>
     </div>

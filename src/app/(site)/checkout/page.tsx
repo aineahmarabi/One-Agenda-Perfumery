@@ -78,8 +78,8 @@ export default function CheckoutPage() {
           <fieldset className="space-y-2">
             <legend className="mb-4 text-2xl">2. Payment method</legend>
             {payments.map((p) => (
-              <label key={p} className="flex cursor-pointer items-center gap-4 rounded-xl border p-4 has-[:checked]:border-primary">
-                <input type="radio" name="payment" value={p} required className="accent-primary" />{p}
+              <label key={p} className="flex cursor-pointer items-center gap-4 rounded-xl border p-4 has-[:checked]:border-foreground">
+                <input type="radio" name="payment" value={p} required className="accent-foreground" />{p}
               </label>
             ))}
           </fieldset>
@@ -95,7 +95,7 @@ export default function CheckoutPage() {
           <p className="mt-2 text-sm text-muted-foreground">Nothing is charged now. We will contact you to confirm prices, delivery charges and payment.</p>
           {state.error && <p role="alert" className="mt-4 text-sm font-medium">{state.error}</p>}
           <label className="mt-6 flex items-start gap-3 text-sm">
-            <input type="checkbox" name="accept" value="yes" required className="mt-1 h-4 w-4 accent-primary" />
+            <input type="checkbox" name="accept" value="yes" required className="mt-1 h-4 w-4 accent-foreground" />
             <span>I am 18 or over, and I have read and accept the <Link href="/terms" target="_blank" className="underline">Terms of Service</Link> and <Link href="/privacy" target="_blank" className="underline">Privacy Policy</Link>.</span>
           </label>
           <Link href="/cart" className="mt-4 inline-block text-sm underline">Go back and change my order</Link>

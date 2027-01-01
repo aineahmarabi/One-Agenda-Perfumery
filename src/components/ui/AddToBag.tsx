@@ -24,7 +24,7 @@ export function AddToBag({ product }: { product: Product }) {
           <p className="mt-1 text-sm text-muted-foreground">{size.inStock ? "In stock" : "Out of stock"}</p>
           <div className="mt-4 flex flex-wrap gap-2">
             {sizes.map((s) => (
-              <button key={s.label} onClick={() => setSize(s)} aria-pressed={s === size} className={cn("rounded-xl border px-4 py-2 text-sm", s === size && "border-primary bg-primary text-primary-foreground")}>{s.label}</button>
+              <button key={s.label} onClick={() => setSize(s)} aria-pressed={s === size} className={cn("rounded-xl border px-4 py-2 text-sm", s === size && "border-foreground bg-foreground text-background")}>{s.label}</button>
             ))}
           </div>
         </>

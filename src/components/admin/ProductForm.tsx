@@ -30,7 +30,7 @@ export function ProductForm({ product }: { product?: Product }) {
           <legend className="text-sm">Collections</legend>
           <div className="mt-2 flex flex-wrap gap-2">
             {collections.map((c) => (
-              <label key={c} className="cursor-pointer rounded-xl border px-4 py-2 text-sm has-[:checked]:border-primary has-[:checked]:bg-primary has-[:checked]:text-background">
+              <label key={c} className="cursor-pointer rounded-xl border px-4 py-2 text-sm has-[:checked]:border-foreground has-[:checked]:bg-foreground has-[:checked]:text-background">
                 <input type="checkbox" name="collections" value={c} defaultChecked={product?.collections.includes(c)} className="sr-only" />{c}
               </label>
             ))}

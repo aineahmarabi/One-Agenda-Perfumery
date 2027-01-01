@@ -29,7 +29,7 @@ export default function NotFound() {
           <motion.span initial={{ opacity: 0, x: 40 }} animate={{ opacity: 1, x: 0 }} transition={{ duration: 0.8, ease }}>4</motion.span>
         </div>
         <motion.div initial={{ y: 24 }} animate={{ y: 0 }} transition={{ duration: 0.6, ease }}>
-          <Link href="/shop" className="inline-block rounded-xl bg-primary px-8 py-3 uppercase tracking-widest text-background hover:opacity-90 active:scale-[0.98]">Explore the shop</Link>
+          <Link href="/shop" className="inline-block rounded-xl bg-foreground px-8 py-3 uppercase tracking-widest text-background hover:opacity-90 active:scale-[0.98]">Explore the shop</Link>
         </motion.div>
       </main>
     </MotionConfig>

@@ -57,11 +57,11 @@ export function CartButton() {
         <ShoppingBag className="h-5 w-5" />
         {count > 0 && (
           <motion.span key={count} initial={{ scale: 0.4 }} animate={{ scale: 1 }} transition={{ type: "spring", stiffness: 500, damping: 15 }}
-            className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-primary px-1 text-xs text-background">{count}</motion.span>
+            className="absolute -right-2 -top-2 flex h-4 min-w-4 items-center justify-center rounded-full bg-foreground px-1 text-xs text-background">{count}</motion.span>
         )}
         {landed > 0 && (
           <motion.span key={`ring-${landed}`} aria-hidden="true" initial={{ scale: 0.6, opacity: 0.8 }} animate={{ scale: 2.6, opacity: 0 }} transition={{ duration: 0.8, ease }}
-            className="pointer-events-none absolute -inset-1 rounded-full border-2 border-primary" />
+            className="pointer-events-none absolute -inset-1 rounded-full border-2 border-foreground" />
         )}
       </motion.button>
 
@@ -98,8 +98,8 @@ export function CartButton() {
                     </div>
                   </div>
                   <div className="mt-4 flex gap-2 text-sm">
-                    <button type="button" onClick={() => { setHovering(false); dismissAdded(); openCart(); }} className="flex-1 rounded-xl border border-primary py-2 text-primary hover:bg-muted">View cart ({count})</button>
-                    <Link href="/checkout" onClick={() => { setHovering(false); dismissAdded(); }} className="flex-1 rounded-xl bg-primary py-2 text-center text-background hover:opacity-90">Checkout</Link>
+                    <button type="button" onClick={() => { setHovering(false); dismissAdded(); openCart(); }} className="flex-1 rounded-xl border border-foreground py-2 hover:bg-muted">View cart ({count})</button>
+                    <Link href="/checkout" onClick={() => { setHovering(false); dismissAdded(); }} className="flex-1 rounded-xl bg-foreground py-2 text-center text-background hover:opacity-90">Checkout</Link>
                   </div>
                 </motion.div>
               )}
