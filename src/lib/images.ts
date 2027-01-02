@@ -16,8 +16,8 @@ export const categoryImages: Partial<Record<Category, string>> = {
 
 /** The front page's three windows per side: African, fair European and dark-haired Caucasian. */
 export const heroModels: Record<"Women" | "Men", string[]> = {
-  Women: [all["hero-women-african"], all["hero-women-european"], all["hero-women-caucasian"]],
-  Men: [all["hero-men-african"], all["hero-men-european"], all["hero-men-caucasian"]],
+  Women: [all["framed-women-african"], all["framed-women-european"], all["hero-women-caucasian"]],
+  Men: [all["hero-men-african"], all["hero-men-european"], all["framed-men-caucasian"]],
 };
 
 export const collectionImage = all.collection;
